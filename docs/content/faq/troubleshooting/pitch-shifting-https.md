@@ -1,6 +1,9 @@
 ---
 title: Why isn't pitch shifting available?
-weight: 8
+weight: 1
 ---
 
-Pitch shifting runs in the player, and browsers require a secure (HTTPS) connection to enable it. To serve Karaoke Eternal over HTTPS, run Karaoke Eternal Server behind a reverse proxy — see <a href='{{< ref "docs/karaoke-eternal-server#reverse-proxy-https" >}}'>Reverse Proxy (HTTPS)</a> to get started, including example configurations (Caddy, NGINX, Traefik, Cloudflare Tunnel and Tailscale).
+Browsers only allow the player's real-time pitch shifting in a "secure context". There are two ways to achieve this:
+
+- If you're running the player on the same system as Karaoke Eternal Server, open the app/player using the `http://localhost` URL (include the port). This creates a secure context without needing HTTPS.
+- Run Karaoke Eternal Server behind a reverse proxy. The <a href='{{< ref "docs/karaoke-eternal-server#reverse-proxy-https" >}}'>Reverse Proxy (HTTPS)</a> section of the documentation includes many examples, and they can typically be added to the same `docker compose` file you're already using.

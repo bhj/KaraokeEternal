@@ -2,14 +2,16 @@
 
 html {
   font: 16px/1.5 sans-serif;
-  font-size: clamp(1rem, .5rem + 1vw, 1.5rem); /* min=16, max=24, fluid between */
+  font-size: clamp(1rem, .5rem + 1vw, 1.5rem);
+  /* min=16, max=24, fluid between */
   font-family: var(--font-family);
 }
 
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
-  font-size: max(16px, 1rem - 2px); /* headings and layout are sized off the root */
+  font-size: max(16px, 1rem - 2px);
+  /* headings and layout are sized off the root */
 }
 
 h1 {
@@ -226,7 +228,7 @@ aside {
 }
 
 /* direct child only; inline icons in the aside's text keep their 1em size */
-aside > .icon {
+aside>.icon {
   width: 32px;
   height: 32px;
   min-width: 32px;
@@ -242,7 +244,7 @@ aside.info {
   background-color: var(--info-bg-color);
   border: 3px solid hsl(var(--hue-blue), 50%, 20%);
 
-  > .icon {
+  >.icon {
     fill: var(--info-color);
   }
 }
@@ -251,7 +253,7 @@ aside.warn {
   background-color: var(--warn-bg-color);
   border: 3px solid hsl(var(--hue-pink), 50%, 20%);
 
-  > .icon {
+  >.icon {
     fill: var(--warn-color);
   }
 }
@@ -496,7 +498,7 @@ details {
   border-radius: 4px;
 
   &[open] {
-    background-color: var(--color-gray-2);
+    background-color: hsl(var(--hue-blue), 10%, 15%);
 
     summary {
       margin-bottom: 1rem;

@@ -1,6 +1,6 @@
 ---
 title: Karaoke Eternal isn't quite what I'm looking for. What else is out there?
-weight: 3
+weight: 7
 ---
 
 - [Karaoke Mugen](https://mugen.karaokes.moe/en/): Friends of K.E., Karaoke Mugen is geared toward anime and has a large library of downloadable songs.

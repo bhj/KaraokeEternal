@@ -4,7 +4,9 @@ This release includes important security fixes and big new features:
 
 ### Provider API support
 
-An official way to extend Karaoke Eternal, **song providers** allow you to expand your song library using additional sources. Singers can search and queue provider songs like any other, and those songs are added to the library automatically.
+Karaoke Eternal supports [providers](https://github.com/bhj/KaraokeEternal-Providers), which are separate services that can extend functionality via a standard HTTP API.
+
+For example, **song providers** allow you to expand your song library using additional sources. Singers can search and queue provider songs like any others, and those songs are added to the library automatically.
 
 Interested in developing a provider? Check the [currently available providers](https://github.com/bhj/KaraokeEternal-Providers), including reference implementations, and join the `#dev` Discord channel.
 

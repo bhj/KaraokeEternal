@@ -1,6 +1,6 @@
 ---
 title: What's the recommended audio/microphone setup?
-weight: 1
+weight: 3
 ---
 
 Karaoke Eternal makes no assumptions about audio input so that it can work with any mic setup (including none at all). To mix the player's output (the music) with mics, there are generally 2 approaches:

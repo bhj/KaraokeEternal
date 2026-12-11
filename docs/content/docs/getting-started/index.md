@@ -5,11 +5,11 @@ description: Getting started with Karaoke Eternal and Karaoke Eternal Server
 
 You'll want to have a few things to get started with Karaoke Eternal:
 
-- **Songs**: Karaoke Eternal supports MP4 video files as well as MP3 audio files that have lyrics in an accompanying CDG file (commonly known as [MP3+G](https://en.wikipedia.org/wiki/MP3%2BG)). See the <a href='{{< ref "faq#where-can-i-download-karaoke-songs" >}}'>F.A.Q.</a> if you're looking for songs!
-
 - **Server**: This can be a Windows PC, Mac, or a dedicated server like a Raspberry Pi or NAS. Karaoke Eternal Server runs on pretty much anything to serve the web app and your media files.
 
 - **Player**: This will be the system that is connected to your display and speakers, running Karaoke Eternal's player in a browser. It could be the same system as the server, but because the player is fully browser-based it doesn't need to be.
+
+- **Songs**: Karaoke Eternal supports MP4 video files as well as MP3 audio with lyrics in an accompanying CDG file (commonly known as [MP3+G](https://en.wikipedia.org/wiki/MP3%2BG)). If you don’t have an existing song library, see <a href='{{< ref "faq#where-can-i-download-karaoke-songs" >}}'>Where can I download karaoke songs?</a> in the <a href='{{< ref "faq" >}}'>F.A.Q.</a>
 
 Microphones are *not* required since the player itself only outputs music - this allows your audio setup to be as simple or complex as you like. See the <a href='{{< ref "faq#recommended-audio-microphone-setup" >}}'>F.A.Q.</a> for more information.
 

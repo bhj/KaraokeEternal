@@ -14,6 +14,7 @@ Host awesome karaoke parties where everyone can easily find and queue songs from
   - MP3+G (MP3 with CDG lyrics; including zipped)
   - MP4 videos
   - Music-synced visualizations (with automatic lyrics background removal)
+- Songs from additional sources with [providers](https://www.karaoke-eternal.com/docs/karaoke-eternal-server/#providers)
 - Pitch shifting and automatic loudness normalization
 - Fast, modern mobile browser app designed for "karaoke conditions"
 - Easy joining with QR codes and guest accounts
@@ -40,10 +41,12 @@ There are several [installation methods](https://www.karaoke-eternal.com/docs/ka
 
 Join the [Karaoke Eternal Discord Server](https://discord.gg/PgqVtFq) for general support and development chat, or just to say hi!
 
-## Provider Development
+## Providers
 
-Providers are an official way to extend Karaoke Eternal. Check the [currently available providers](https://github.com/bhj/KaraokeEternal-Providers), including reference implementations, and join the `#dev` channel of the [Discord Server](https://discord.gg/PgqVtFq).
+[Providers](https://github.com/bhj/KaraokeEternal-Providers) are separate services that can extend Karaoke Eternal. For example, **song providers** can add songs from additional sources to your library.
 
-## Contributing
+The [provider list](https://github.com/bhj/KaraokeEternal-Providers) includes reference implementations if you're interested in developing one. You can also join the `#dev` channel of the [Discord Server](https://discord.gg/PgqVtFq).
 
-Contributions are welcome! The project's scope is limited to ensure success, so please join the `#dev` channel of the [Discord Server](https://discord.gg/PgqVtFq) before embarking on major features.
+## Development
+
+While contributions are welcome, this project's scope is limited to ensure success. Please join the `#dev` channel of the [Discord Server](https://discord.gg/PgqVtFq) before embarking on major features.

@@ -181,7 +181,9 @@ The Preferences panel allows admins to set these global preferences:
 - **Media Folders**
   - Add folders with [supported media files]({{< ref "docs/karaoke-eternal-server#media-files" >}}) to scan them into the library. You can re-arrange the folder order by dragging and dropping, and when songs have multiple versions the one in the folder highest in the list will be used.
 - **Player**
-  - **ReplayGain (clip-safe)**: [ReplayGain](https://en.wikipedia.org/wiki/ReplayGain) allows the player to automatically adjust each song's volume to minimze the differences between songs. Media files without ReplayGain tags will be fully downloaded and analyzed the first time they're played, but this only needs to happen once. The current implentation is clip-safe, without compression, so the dynamic range of each song is not altered.
+  - **ReplayGain (clip-safe)**: [ReplayGain](https://en.wikipedia.org/wiki/ReplayGain) allows the player to minimize the volume difference between songs. The current implementation is clip-safe and doesn't use compression, so each song retains full dynamic range. Media files without ReplayGain tags will be fully downloaded and analyzed the first time they're played, but this only needs to happen once.
+- **Providers** (experimental)
+  - [Providers](https://github.com/bhj/KaraokeEternal-Providers) are separate services that extend Karaoke Eternal. For example, a **song provider** allows you to expand your song library using additional sources. The exact options available will depend on the type of provider added.
 
 ### My Account
 

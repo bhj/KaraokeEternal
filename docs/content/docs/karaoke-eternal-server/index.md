@@ -43,6 +43,11 @@ services:
 
 See the [CLI & ENV]({{< ref "docs/karaoke-eternal-server#cli--env" >}}) section for additional environment settings.
 
+<aside class="info">
+  {{% icon-info %}}
+  <p>The image uses the <code>latest</code> tag by default. To pin a version, add a major, minor or patch tag such as <code>2</code>, <code>2.1</code> or <code>2.1.0</code> (for example, <code>image: radrootllc/karaoke-eternal:2</code>).</p>
+</aside>
+
 Once the container is running, see [Getting Started]({{< ref "docs/getting-started" >}}) if you're new to Karaoke Eternal.
 
 ### NPM
@@ -170,6 +175,74 @@ To host the app at a subpath such as `/karaoke`:
 
 </details>
 
+<details id="traefik">
+  <summary><span>Traefik</span></summary>
+
+[Traefik](https://traefik.io) obtains and renews HTTPS certificates automatically. Before starting the containers, point your domain's DNS at your server and make sure ports 80 and 443 are reachable from the internet (Let's Encrypt needs both to issue a certificate).
+
+Below is an example `docker compose` file pairing Traefik with Karaoke Eternal Server in reverse-proxy mode. The `karaoke-eternal` service purposefully has no `ports:` mapping, so the app can only be reached through Traefik:
+
+{{< highlight yaml >}}
+services:
+  karaoke-eternal:
+    container_name: karaoke-eternal
+    image: radrootllc/karaoke-eternal
+    volumes:
+      # REPLACE: with the folder where the Karaoke Eternal Server database will be created
+      - /path/to/database:/config
+      # REPLACE: with the folder(s) containing your media
+      - /path/to/media:/mnt/karaoke
+    environment:
+      # trust Traefik running on this machine
+      - KES_PROXY_TRUST=loopback,private
+    labels:
+      - traefik.enable=true
+      # REPLACE: karaoke.example.com with your domain
+      - traefik.http.routers.karaoke.rule=Host(`karaoke.example.com`)
+      - traefik.http.routers.karaoke.entrypoints=websecure
+      - traefik.http.routers.karaoke.tls.certresolver=letsencrypt
+      - traefik.http.services.karaoke.loadbalancer.server.port=8080
+    restart: unless-stopped
+
+  traefik:
+    container_name: traefik
+    image: traefik
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedByDefault=false
+      - --entryPoints.web.address=:80
+      - --entryPoints.web.http.redirections.entryPoint.to=websecure
+      - --entryPoints.web.http.redirections.entryPoint.scheme=https
+      - --entryPoints.websecure.address=:443
+      # REPLACE: with your email address (for certificate expiry notices)
+      - --certificatesresolvers.letsencrypt.acme.email=you@example.com
+      - --certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json
+      - --certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web
+    ports:
+      - 80:80
+      - 443:443
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - traefik_letsencrypt:/letsencrypt
+    restart: unless-stopped
+
+volumes:
+  traefik_letsencrypt:
+{{< /highlight >}}
+
+See Traefik's [certificate resolvers](https://doc.traefik.io/traefik/https/acme/) for other ways to obtain certificates automatically.
+
+Already running Traefik? Keep only the `karaoke-eternal` service above, attach it to the network Traefik is on, and change `websecure` and `letsencrypt` in its labels to match your entrypoint and certificate resolver names.
+
+#### Hosting at a Subpath
+
+To host the app at a subpath such as `/karaoke`:
+
+1. In the compose file, add `- KES_URL_PATH=/karaoke` to the `environment:` section of the `karaoke-eternal` service.
+2. In the same service's `labels:` section, change the `traefik.http.routers.karaoke.rule` label to ``Host(`karaoke.example.com`) && PathPrefix(`/karaoke`)``.
+
+</details>
+
 <details id="nginx">
   <summary><span>NGINX / Nginx Proxy Manager</span></summary>
 
@@ -294,74 +367,6 @@ To host the app at a subpath such as `/karaoke`:
 
 </details>
 
-<details id="traefik">
-  <summary><span>Traefik</span></summary>
-
-[Traefik](https://traefik.io) obtains and renews HTTPS certificates automatically. Before starting the containers, point your domain's DNS at your server and make sure ports 80 and 443 are reachable from the internet (Let's Encrypt needs both to issue a certificate).
-
-Below is an example `docker compose` file pairing Traefik with Karaoke Eternal Server in reverse-proxy mode. The `karaoke-eternal` service purposefully has no `ports:` mapping, so the app can only be reached through Traefik:
-
-{{< highlight yaml >}}
-services:
-  karaoke-eternal:
-    container_name: karaoke-eternal
-    image: radrootllc/karaoke-eternal
-    volumes:
-      # REPLACE: with the folder where the Karaoke Eternal Server database will be created
-      - /path/to/database:/config
-      # REPLACE: with the folder(s) containing your media
-      - /path/to/media:/mnt/karaoke
-    environment:
-      # trust Traefik running on this machine
-      - KES_PROXY_TRUST=loopback,private
-    labels:
-      - traefik.enable=true
-      # REPLACE: karaoke.example.com with your domain
-      - traefik.http.routers.karaoke.rule=Host(`karaoke.example.com`)
-      - traefik.http.routers.karaoke.entrypoints=websecure
-      - traefik.http.routers.karaoke.tls.certresolver=letsencrypt
-      - traefik.http.services.karaoke.loadbalancer.server.port=8080
-    restart: unless-stopped
-
-  traefik:
-    container_name: traefik
-    image: traefik
-    command:
-      - --providers.docker=true
-      - --providers.docker.exposedByDefault=false
-      - --entryPoints.web.address=:80
-      - --entryPoints.web.http.redirections.entryPoint.to=websecure
-      - --entryPoints.web.http.redirections.entryPoint.scheme=https
-      - --entryPoints.websecure.address=:443
-      # REPLACE: with your email address (for certificate expiry notices)
-      - --certificatesresolvers.letsencrypt.acme.email=you@example.com
-      - --certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json
-      - --certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web
-    ports:
-      - 80:80
-      - 443:443
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
-      - traefik_letsencrypt:/letsencrypt
-    restart: unless-stopped
-
-volumes:
-  traefik_letsencrypt:
-{{< /highlight >}}
-
-See Traefik's [certificate resolvers](https://doc.traefik.io/traefik/https/acme/) for other ways to obtain certificates automatically.
-
-Already running Traefik? Keep only the `karaoke-eternal` service above, attach it to the network Traefik is on, and change `websecure` and `letsencrypt` in its labels to match your entrypoint and certificate resolver names.
-
-#### Hosting at a Subpath
-
-To host the app at a subpath such as `/karaoke`:
-
-1. In the compose file, add `- KES_URL_PATH=/karaoke` to the `environment:` section of the `karaoke-eternal` service.
-2. In the same service's `labels:` section, change the `traefik.http.routers.karaoke.rule` label to ``Host(`karaoke.example.com`) && PathPrefix(`/karaoke`)``.
-
-</details>
-
 <details id="cloudflare-tunnel">
   <summary><span>Cloudflare Tunnel (no port forwarding)</span></summary>
 
@@ -460,9 +465,22 @@ The following file types are supported:
 
 Karaoke Eternal Server expects your media files to be named in **"Artist - Title"** format by default (you can [configure this](#metadata-parser)). Media with filenames that couldn't be parsed won't appear in the library, so check the [scanner log](#file-locations) or console output for these.
 
+## Providers
+
+Karaoke Eternal supports [providers](https://github.com/bhj/KaraokeEternal-Providers), which are separate services that can extend functionality via a standard HTTP API.
+
+For example, **song providers** allow you to expand your song library using additional sources. Singers can search and queue provider songs like any others, and those songs are added to the library automatically.
+
+See the [list of available providers](https://github.com/bhj/KaraokeEternal-Providers), including their reference implementations if you're interested in developing one!
+
+<aside class="info">
+  {{% icon-info %}}
+  <p>Providers are independent third-party projects. They are not affiliated with, endorsed by, or reviewed by the Karaoke Eternal project or its maintainers.</p>
+</aside>
+
 ## Metadata Parser
 
-You can customize the metadata parser by creating a file named `_kes.v2.json` in a media folder. It will apply to all media files in the folder, including subfolders. If any subfolders contain their own `_kes.v2.json` file, that will take precedence instead. These files can be in JSON or JSON5 format — the examples below use JSON5.
+You can customize the way Karaoke Eternal gets artist names and song titles from your media files by creating a file named `_kes.v2.json` in a media folder. It applies to all files in the folder, including subfolders (if any of the subfolders contain their own `_kes.v2.json` file, that takes precedence). These files can be in JSON or JSON5 format; the examples below use JSON5.
 
 ### Basic Configuration
 
