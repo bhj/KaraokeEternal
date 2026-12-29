@@ -2,6 +2,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
   <meta name="description" content="{{ .Description }}" />
+  {{ if ne .Kind "404" }}<link rel="canonical" href="{{ .Permalink }}" />{{ end }}
   <link rel="shortcut icon" href='{{ (resources.Get "images/favicon.ico").Permalink }}'>
   <link rel="apple-touch-icon" href='{{ (resources.Get "images/logo_mic.png").Permalink }}'>
   <title>{{ if .Params.seoTitle }}{{ .Params.seoTitle }}{{ else }}{{ .Site.Title }} | {{ .Title }}{{ end }}</title>
